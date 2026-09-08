@@ -397,19 +397,6 @@ serializing, so it can be folded into the spawn's single sync. Call it before
 that `RequestSerialization`, or a stale `_isStowedSynced = true` from the item's
 previous life gets bundled into the spawn and hides the item on every remote.
 
-### Production implementations
-
-Two shipped systems built on this pattern, if you'd rather read working code
-than a sketch:
-
-- **`UCS_Mag` / `UCS_MagPool`** in the Udon Combat System — synced
-  `syncedInUse` / `syncedPickupRootActive` on the parent, toggled pickup child,
-  independent ownership transfer for the child's `VRCObjectSync`. See
-  [Script Reference: Magazines](https://github.com/Toly65/UdonCombatSystem/wiki/Script-Reference-Magazines).
-- **`ActiveItem` / `ItemClass`** in the VRCRP inventory system — same shape with
-  a `DataDictionary` payload synced as JSON alongside the pool state, and a
-  batched `PrepareForSpawn` that does all of the above in one serialization.
-
 ### How ForceUnstowEverywhere works
 
 `StowPoint` registers itself on the manager (`RegisterStowPoint`) when it locks
