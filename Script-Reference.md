@@ -423,6 +423,20 @@ covers despawns that never deactivate the GameObject.
 > `activeInHierarchy` alone. Getting this wrong drops a still-stowed item out of
 > a player's holster.
 
+## Item display data and HUD getters
+
+Systems that draw a list of stowed items, such as the Udon Combat System's stow
+hotbar, read these. None of them sync.
+
+| Member | Notes |
+|---|---|
+| `StowableManager.GetStowIcon()` / `GetStowName()` | The item's **Stow Icon** and **Stow Name** fields. |
+| `StowableManager.SetStowDisplay(name, icon)` | For owning systems such as pools. Only fills a field the item has not set itself, so a per-item icon wins. The Combat System's `BulkPreOrderPool` calls this at start with its Item Name and Item Icon. |
+| `StowPoint.GetStowedPickup()` | The pickup stowed here, or null. Still valid while a desktop stow has the pickup object hidden. |
+| `StowPoint.GetStowedManager()` | The `StowableManager` of the stowed item, or null. |
+| `PlayerStowPointManager.GetStowPointCount()` / `GetStowPoint(index)` | The slots, in the order of `stowPoints`. |
+| `PlayerStowPointManager.GetActiveStow()` | The slot currently shown in front of the desktop player, or -1. |
+
 ## Relayed events
 
 `StowableManager` forwards four events to every behaviour in `eventTargets`,
